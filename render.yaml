@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tiktok-mx-seller-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MARKET
+        value: MX
+      - key: DEMO_ALLOW_REGISTRATION
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+frontend-vue/node_modules/
+frontend-vue/dist/
+backend-java/target/
+tools/
+.m2/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log

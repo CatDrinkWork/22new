@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: mercado-mx-dashboard-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/mercado_mx}
+    username: ${DATABASE_USERNAME:mercado}
+    password: ${DATABASE_PASSWORD:change-me}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+app:
+  market: MX
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}

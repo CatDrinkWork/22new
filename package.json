@@ -1,0 +1,14 @@
+{
+  "name": "tiktok-mx-seller-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive demo scaffold for a TikTok Shop Mexico seller dashboard",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check app.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

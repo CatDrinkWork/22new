@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f8fa" />
+  <title>Mercado MX · TikTok Shop 商品工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="authView" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand auth-brand"><div class="brand-mark">T</div><div><strong>Mercado MX</strong><span>TikTok Shop 商品工作台</span></div></div>
+      <div class="auth-tabs"><button id="loginTab" class="auth-tab active" type="button">登录</button><button id="registerTab" class="auth-tab" type="button">创建账号</button></div>
+      <div id="authMessage" class="auth-message" role="alert"></div>
+      <form id="authForm" autocomplete="on">
+        <label id="nameField" class="form-field hidden">姓名<input name="name" type="text" maxlength="80" autocomplete="name" placeholder="你的称呼" /></label>
+        <label class="form-field">邮箱<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com" /></label>
+        <label class="form-field">密码<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="current-password" placeholder="至少 12 个字符" /></label>
+        <button id="authSubmit" class="primary auth-submit" type="submit">登录</button>
+      </form>
+      <small class="auth-foot">演示账号仅存于当前演示服务。请勿使用重要网站的重复密码。</small>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">T</div><div><strong>Mercado MX</strong><span>TikTok Shop 商品台</span></div></div>
+      <label class="shop-picker-label" for="shopPicker">当前工作区 · 墨西哥</label>
+      <select id="shopPicker" class="shop-picker" aria-label="选择演示店铺"></select>
+      <nav>
+        <a class="nav-item active" href="#dashboard"><span>▦</span>商品概览</a>
+        <a class="nav-item" href="#products"><span>◫</span>商品目录</a>
+        <a class="nav-item" href="#sync"><span>↻</span>同步任务</a>
+        <a class="nav-item" href="#settings"><span>⚙</span>店铺管理</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection"><span class="status-dot"></span><div><b>演示数据</b><small>未连接 TikTok Shop</small></div></div><div class="user"><div id="userAvatar" class="avatar">MX</div><div class="user-meta"><b id="userName">工作区</b><small id="userEmail"></small></div><button id="logoutButton" class="logout-button" type="button" title="退出登录">退出</button></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumbs">商品工作台 <span>/</span> <span id="crumbShop">墨西哥演示店铺</span></div><div class="top-actions"><span class="demo-chip">模拟数据，不是实时店铺数据</span><button id="topAddShop" class="secondary small-button" type="button">＋ 添加店铺</button></div></header>
+      <section class="content" id="dashboard">
+        <div class="hero"><div><div class="eyebrow">MEXICO · LOCAL SELLER</div><h1>商品概览</h1><p>管理你的墨西哥店铺工作区。商品、店铺和操作均为演示数据。</p></div><button id="connectShopButton" class="primary" type="button"><span>＋</span> 添加演示店铺</button></div>
+        <div class="notice"><div class="notice-icon">i</div><div><b>交互演示模式</b><p>你可以注册账号、添加多个模拟店铺、搜索商品、收藏和添加备注。不会连接 TikTok、不会请求商品 API，也不会修改真实店铺。</p></div><button id="dismissNotice" type="button" aria-label="关闭提示">×</button></div>
+        <div class="metrics"><div class="metric-card"><div class="metric-label">商品总数</div><strong id="metricTotal">—</strong><small>当前模拟店铺</small></div><div class="metric-card"><div class="metric-label">在售商品</div><strong id="metricActive">—</strong><small>演示状态</small></div><div class="metric-card"><div class="metric-label">需要关注</div><strong id="metricAttention">—</strong><small>审核中或低库存</small></div><div class="metric-card"><div class="metric-label">最近同步</div><strong class="muted-value">模拟数据</strong><small>没有真实同步任务</small></div></div>
+        <div class="section-head" id="products"><div><h2>商品目录</h2><p>使用演示商品练习搜索、筛选、收藏和备注</p></div><div class="section-actions"><button id="syncButton" class="secondary" type="button">模拟刷新</button><button id="addShopButton" class="secondary" type="button">＋ 添加店铺</button></div></div>
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="搜索商品名称、商品 ID 或 SKU" autocomplete="off" /></div><select id="statusFilter" aria-label="商品状态"><option value="all">全部状态</option><option value="active">在售</option><option value="draft">草稿</option><option value="review">审核中</option></select><select id="categoryFilter" aria-label="商品分类"><option value="all">全部分类</option><option value="Moda">Moda</option><option value="Belleza">Belleza</option><option value="Hogar">Hogar</option></select><select id="sortFilter" aria-label="商品排序"><option value="updated">最近更新</option><option value="price-asc">价格从低到高</option><option value="price-desc">价格从高到低</option></select></div>
+        <div class="table-card"><div class="table-scroll"><table><thead><tr><th>商品</th><th>状态</th><th>价格</th><th>库存</th><th>更新时间</th><th>操作</th></tr></thead><tbody id="productRows"></tbody></table></div><div class="empty-state hidden" id="emptyState"><div class="empty-icon">▱</div><h3 id="emptyTitle">暂无商品</h3><p id="emptyText">请更换筛选条件，或添加演示店铺。</p></div><div class="table-footer"><span id="resultCount">0 个商品</span><div class="pagination"><button id="prevPage" type="button">上一页</button><span id="pageInfo">1 / 1</span><button id="nextPage" type="button">下一页</button></div></div></div>
+        <div class="lower-grid"><div class="panel" id="sync"><div class="panel-head"><div><h2>同步任务</h2><p>当前为演示状态，不会访问 TikTok API</p></div><span class="tag gray">未连接</span></div><div class="sync-empty"><div class="sync-icon">↻</div><b id="syncStatus">暂无真实同步任务</b><span>连接流程尚未实现</span></div></div><div class="panel" id="settings"><div class="panel-head"><div><h2>店铺管理</h2><p>每个账号隔离保存自己的演示店铺</p></div><button id="panelAddShop" class="outline" type="button">＋ 添加</button></div><div id="shopsList" class="shops-list"></div></div></div>
+        <footer class="app-footer">演示平台 · 账号、店铺和备注为原型功能。请勿输入真实 TikTok 凭证或敏感数据。</footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="productDialog" class="modal"><form method="dialog"><button class="modal-close" aria-label="关闭">×</button></form><div id="productDialogContent"></div></dialog>
+  <dialog id="shopDialog" class="modal"><form id="shopForm"><button id="closeShopDialog" class="modal-close" type="button" aria-label="关闭">×</button><div class="eyebrow">DEMO WORKSPACE</div><h2>添加墨西哥演示店铺</h2><p class="modal-sub">仅创建本平台内的模拟店铺卡片，不会发起 TikTok 授权。</p><label class="form-field">店铺显示名称<input id="shopNameInput" maxlength="80" required placeholder="例如：Mi Tienda MX" /></label><div class="modal-actions"><button id="cancelShop" class="secondary" type="button">取消</button><button class="primary" type="submit">创建演示店铺</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
